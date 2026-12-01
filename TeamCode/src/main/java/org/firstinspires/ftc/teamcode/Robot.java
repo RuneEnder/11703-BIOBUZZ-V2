@@ -57,6 +57,7 @@ public class Robot {
 
     public void initRobot(HardwareMap hardwareMapRef) {
         hardwareMap = hardwareMapRef;
+        constants.build();
         follower = Constants.create(hardwareMap);
         gamepadController = new GamepadController(gamepad1, gamepad2);
         drive = new Drivetrain(hardwareMap);
@@ -68,7 +69,7 @@ public class Robot {
 
     public void runRobot() {
         follower.update();
-        drive.runDrive(gamepadController);
+        drive.runDrive(gamepadController.strafe(), gamepadController.drive(), gamepadController.turn());
         //intake.runIntake(gamepadController.toggleIntakeButton());
         //outtake.runOuttake(gamepadController.toggleOuttakeButton());
         //transfer.runTransfer(gamepadController.toggleTransferButton());

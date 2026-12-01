@@ -35,11 +35,11 @@ public class Drivetrain {
     }
 
 
-    public void runDrive(GamepadController gamepadController) {
+    public void runDrive(float strafe, float drive, float turn) {
         runRobotCentricDrive(
-                gamepadController.strafe(),
-                gamepadController.drive(),
-                gamepadController.turn()
+                strafe,
+                drive,
+                turn
         );
     }
 
