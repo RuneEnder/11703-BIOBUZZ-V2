@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad2;
+import androidx.annotation.NonNull;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -16,7 +15,6 @@ import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Rotatinator;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utils.commands.AllianceColor;
 import org.firstinspires.ftc.teamcode.utils.commands.GamepadController;
-import org.opencv.core.DMatch;
 
 public class Robot {
     public static Telemetry telemetry;
@@ -32,14 +30,13 @@ public class Robot {
     public static Outtake outtake;
     public static Transfer transfer;
     public static Rotatinator rotatinator;
-    public static GamepadController gamepadController;
     public Follower follower;
 
     public boolean isIntakeActive = false;
     public boolean isTransferActive = false;
     public boolean isOuttakeActive = false;
 
-    public void RunMenu() {
+    public void RunMenu(GamepadController gamepadController) {
         if (gamepadController.setTeamToBlue()) {
             allianceColor = AllianceColor.Blue;
         } else if (gamepadController.setTeamToRed()) {
@@ -54,12 +51,10 @@ public class Robot {
         }
         //follower.setPose(startPose);
     }
-
-    public void initRobot(HardwareMap hardwareMapRef) {
+    public Robot(HardwareMap hardwareMapRef) {
         hardwareMap = hardwareMapRef;
         constants.build();
         follower = Constants.create(hardwareMap);
-        gamepadController = new GamepadController(gamepad1, gamepad2);
         drive = new Drivetrain(hardwareMap);
         //intake = new Intake(hardwareMap, this);
         //outtake = new Outtake(hardwareMap,this);
@@ -67,7 +62,7 @@ public class Robot {
         rotatinator = new Rotatinator(hardwareMap, follower);
     }
 
-    public void runRobot() {
+    public void runRobot(@NonNull GamepadController gamepadController) {
         follower.update();
         drive.runDrive(gamepadController.strafe(), gamepadController.drive(), gamepadController.turn());
         //intake.runIntake(gamepadController.toggleIntakeButton());

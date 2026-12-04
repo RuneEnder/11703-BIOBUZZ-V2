@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class GamepadController {
 
-    public GamepadController(Gamepad input1, Gamepad input2){
+    public GamepadController(Gamepad input1, Gamepad input2) {
         gamepad1 = input1;
         gamepad2 = input2;
     }

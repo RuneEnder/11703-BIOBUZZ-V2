@@ -19,10 +19,10 @@ public class Rotatinator {
     public final Servo Rotator;
     private final Follower follower;
 
-    public static double SERVO_RANGE_DEG;   // 5 turns at full PWM range
-    public static double GEAR_RATIO;   // servo turns per turret turn (40 servo, 52 turret)
-    public static double CENTER_POSITION;      // servo position where turret angle = 0
-    public static boolean REVERSED;          // flip if the turret moves the wrong way
+    public static double SERVO_RANGE_DEG;
+    public static double GEAR_RATIO;
+    public static double CENTER_POSITION;
+    public static boolean REVERSED;
     public static double minDeg;
     public static double maxDeg;
 
@@ -74,7 +74,7 @@ public class Rotatinator {
      * Turret angle relative to the robot, in degrees (last commanded).
      */
     public double getAngleDeg() {
-        double servoDeg = (Rotator.getPosition() - CENTER_POSITION) * SERVO_RANGE_DEG * (REVERSED ? -1 : 1);
+        double servoDeg = (Rotator.getPosition() - CENTER_POSITION) * 5 * SERVO_RANGE_DEG * (REVERSED ? -1 : 1);
         return servoDeg / GEAR_RATIO;
     }
 
