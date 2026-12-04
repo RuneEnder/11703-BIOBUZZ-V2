@@ -34,7 +34,6 @@ public class Rotatinator {
         this.follower = follower;
 
         Rotator = hardwareMap.get(Servo.class, "turretServo");
-        ((ServoImplEx) Rotator).setPwmRange(new PwmControl.PwmRange(500, 2500));
 
         setAngleDeg(0);   // center the turret on init (it will move)
     }
