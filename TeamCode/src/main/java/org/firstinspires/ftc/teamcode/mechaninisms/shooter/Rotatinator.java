@@ -38,6 +38,10 @@ public class Rotatinator {
         setAngleDeg(0);   // center the turret on init (it will move)
     }
 
+    public void SetPosition(int x) {
+        Rotator.setPosition(x);
+    }
+
     // ---- Commanding ----
 
     /**
@@ -73,7 +77,7 @@ public class Rotatinator {
      * Turret angle relative to the robot, in degrees (last commanded).
      */
     public double getAngleDeg() {
-        double servoDeg = (Rotator.getPosition() - CENTER_POSITION) * 5 * SERVO_RANGE_DEG * (REVERSED ? -1 : 1);
+        double servoDeg = (Rotator.getPosition() - CENTER_POSITION) * SERVO_RANGE_DEG * (REVERSED ? -1 : 1);
         return servoDeg / GEAR_RATIO;
     }
 

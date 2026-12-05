@@ -64,11 +64,11 @@ public class Robot {
 
     public void runRobot(@NonNull GamepadController gamepadController) {
         follower.update();
-        drive.runDrive(gamepadController.strafe(), gamepadController.drive(), gamepadController.turn());
+        drive.runDrive(-gamepadController.turn(), gamepadController.drive(), gamepadController.strafe());
         //intake.runIntake(gamepadController.toggleIntakeButton());
         //outtake.runOuttake(gamepadController.toggleOuttakeButton());
         //transfer.runTransfer(gamepadController.toggleTransferButton());
-        rotatinator.rotateTurret(0, 0);
+        rotatinator.rotateTurret(0,0);
     }
 
 }
