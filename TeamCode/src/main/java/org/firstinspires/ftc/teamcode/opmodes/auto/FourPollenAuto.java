@@ -38,7 +38,7 @@ public class FourPollenAuto extends OpMode {
     }
 
     private Path shootToParkPath() {
-        return curve(shootPose, parkPose).linear(shootPose, parkPose);
+        return line(shootPose, parkPose).linear(shootPose, parkPose);
     }
 
 
