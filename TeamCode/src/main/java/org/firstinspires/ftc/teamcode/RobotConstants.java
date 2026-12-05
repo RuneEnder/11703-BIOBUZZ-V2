@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.mechaninisms.FlowerMech;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Rotatinator;
 
 public class RobotConstants {
@@ -15,5 +16,9 @@ public class RobotConstants {
         Rotatinator.maxDeg = 360;
         Rotatinator.minDeg = -360;
         Rotatinator.REVERSED = false;
+
+        FlowerMech.FLOWERMECH_UP_POSITION = 0;
+        FlowerMech.FLOWERMECH_DOWN_POSITION = 0;
+
     }
 }

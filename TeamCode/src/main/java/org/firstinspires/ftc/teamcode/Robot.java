@@ -35,6 +35,7 @@ public class Robot {
     public boolean isIntakeActive = false;
     public boolean isTransferActive = false;
     public boolean isOuttakeActive = false;
+    public boolean isFlowerMechUp = true;
 
     public void RunMenu(GamepadController gamepadController) {
         if (gamepadController.setTeamToBlue()) {

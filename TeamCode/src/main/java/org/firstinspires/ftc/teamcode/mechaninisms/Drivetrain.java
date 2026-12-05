@@ -13,8 +13,7 @@ public class Drivetrain {
 
     public final DcMotorEx leftFront, leftBack, rightBack, rightFront;
 
-    public Drivetrain(HardwareMap hardwareMapRef) {
-        hardwareMap = hardwareMapRef;
+    public Drivetrain(HardwareMap hardwareMap) {
 
         leftFront = hardwareMap.get(DcMotorEx.class, "lf");
         rightFront = hardwareMap.get(DcMotorEx.class, "rf");
