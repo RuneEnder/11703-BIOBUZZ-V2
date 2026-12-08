@@ -13,21 +13,25 @@ public class GamepadController {
     private final Gamepad gamepad1;
     private final Gamepad gamepad2;
 
-    public boolean setStartPoseToPark() { return gamepad1.dpad_down; }
-    public boolean setStartPoseToCorner() { return gamepad1.dpad_up; }
-    public boolean setStartPoseToHive() { return gamepad1.dpad_left; }
-    public boolean setTeamToBlue() { return gamepad1.x; }
-    public boolean setTeamToRed() { return gamepad1.b; }
+    public boolean menuDown() { return gamepad1.dpadUpWasPressed(); }
+    public boolean menuUp() { return gamepad1.dpadDownWasPressed(); }
+    public boolean setStartPoseToPark() { return gamepad1.dpadLeftWasPressed() || gamepad1.dpadRightWasPressed(); }
+    public boolean setStartPoseToCorner() { return gamepad1.dpadUpWasPressed(); }
+    public boolean setStartPoseToHive() { return gamepad1.dpadDownWasPressed(); }
+    public boolean setTeamToBlue() { return gamepad1.xWasPressed(); }
+    public boolean setTeamToRed() { return gamepad1.bWasPressed(); }
+    public boolean inputYes() { return gamepad1.a; }
+    public boolean inputNo() { return gamepad1.b; }
+    public boolean nextMenuOption() { return gamepad1.yWasPressed(); }
     public float strafe() { return gamepad1.left_stick_x; }
     public float drive() { return gamepad1.left_stick_y; }
     public float turn() { return gamepad1.right_stick_x; }
 
     public boolean toggleIntakeButton() { return gamepad1.rightBumperWasPressed(); }
-    public boolean toggleTransferButton() { return gamepad1.rightBumperWasPressed(); }
     public boolean toggleOuttakeButton() { return gamepad1.leftBumperWasPressed(); }
-    public boolean shootButton() { return gamepad1.a; }
-    public boolean toggleReverseIntakeButton() { return gamepad1.right_trigger <= 0.1; }
-    public boolean toggleReverseOuttakeButton() { return gamepad1.left_trigger <= 0.1; }
+    public boolean toggleFlowerMech() { return gamepad1.aWasPressed(); }
+    public boolean toggleReverseIntakeButton() { return gamepad1.right_trigger <= 0.1; } // NOT RISING EDGE
+    public boolean toggleReverseOuttakeButton() { return gamepad1.left_trigger <= 0.1; } // NOT RISING EDGE
 
 
 

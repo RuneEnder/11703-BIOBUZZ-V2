@@ -28,9 +28,9 @@ public class Drivetrain {
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
-        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
         leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightFront.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
@@ -52,8 +52,9 @@ public class Drivetrain {
         double backRightPower = drive + rotation - strafe;
 
         // Send calculated power to wheels
-        setPowers(frontLeftPower , frontRightPower, backLeftPower,backRightPower );
+        setPowers(frontLeftPower, frontRightPower, backLeftPower,backRightPower);
     }
+
     public void setPowers(double lf, double rf, double lb, double rb) {
         leftFront.setPower(lf);
         rightFront.setPower(rf);

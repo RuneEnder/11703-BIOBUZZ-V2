@@ -11,6 +11,9 @@ public class Outtake {
     public final DcMotorEx outtakeMotor;
     private final Robot robot;
 
+    public static double outtakeSpeed;
+
+
     public Outtake(HardwareMap hardwareMap, Robot robotRef) {
         robot = robotRef;
 
@@ -24,9 +27,9 @@ public class Outtake {
             robot.isOuttakeActive = !robot.isOuttakeActive;
         }
         if (robot.isOuttakeActive) {
-            outtakeMotor.setPower(1);
+            outtakeMotor.setVelocity(outtakeSpeed);
         } else {
-            outtakeMotor.setPower(0);
+            outtakeMotor.setVelocity(0);
         }
     }
 }

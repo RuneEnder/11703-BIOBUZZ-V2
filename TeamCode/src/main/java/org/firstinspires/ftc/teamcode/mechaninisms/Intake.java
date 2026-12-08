@@ -11,6 +11,9 @@ public class Intake {
     public final DcMotorEx intakeMotor;
     private final Robot robot;
 
+    public static double intakeSpeed;
+
+
     public Intake(HardwareMap hardwareMap, Robot robotRef) {
         robot = robotRef;
 
@@ -23,8 +26,9 @@ public class Intake {
         if (toggleIntake) {
             robot.isIntakeActive = !robot.isIntakeActive;
         }
+
         if (robot.isIntakeActive) {
-            intakeMotor.setPower(1);
+            intakeMotor.setPower(intakeSpeed);
         } else {
             intakeMotor.setPower(0);
         }

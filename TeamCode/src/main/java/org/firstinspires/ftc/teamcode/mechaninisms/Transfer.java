@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 public class Transfer {
     public final DcMotorEx transferMotor;
     private final Robot robot;
+    public static double transferSpeed;
 
     public Transfer(HardwareMap hardwareMap, Robot robotRef) {
         robot = robotRef;
@@ -19,12 +20,11 @@ public class Transfer {
         transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void runTransfer(boolean toggleTransfer) {
-        if (toggleTransfer) {
-            robot.isTransferActive = !robot.isTransferActive;
-        }
+    public void runTransfer() {
+        robot.isTransferActive = robot.isIntakeActive;
+
         if (robot.isTransferActive) {
-            transferMotor.setPower(1);
+            transferMotor.setPower(transferSpeed);
         } else {
             transferMotor.setPower(0);
         }

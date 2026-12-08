@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 
+import org.firstinspires.ftc.teamcode.RobotConstants;
+
 /**
  * Turret controller for a goBILDA 5-turn dual mode servo in POSITION mode.
  *
@@ -26,6 +28,10 @@ public class Rotatinator {
     public static double minDeg;
     public static double maxDeg;
 
+    public static double redHiveX;
+    public static double redHiveY_Upper;
+    public static double redHiveY_Lower;
+
     /**
      * @param hardwareMap the OpMode's hardwareMap
      * @param follower    the ONE follower your OpMode already created (don't make a new one here)
@@ -35,7 +41,6 @@ public class Rotatinator {
 
         Rotator = hardwareMap.get(Servo.class, "turretServo");
 
-        setAngleDeg(0);   // center the turret on init (it will move)
     }
 
     public void SetPosition(int x) {
@@ -59,12 +64,20 @@ public class Rotatinator {
      * Reads the robot pose from the follower, so follower.update() must run every loop.
      * Returns the turret angle (degrees, relative to the robot) that was commanded.
      */
-    public double rotateTurret(double TargetX, double TargetY) {
+    public double rotateTurret() {
         double RobotX = follower.pose().x();
         double RobotY = follower.pose().y();
         double RobotHeading = follower.pose().heading();   // radians
 
-        double fieldAngleRad = Math.atan2(TargetY - RobotY, TargetX - RobotX);
+
+        double targetY;
+        if (RobotY > 70.75) {   //70.75 is the center of the field
+            targetY = redHiveY_Upper;
+        } else {
+            targetY = redHiveY_Lower;
+        }
+
+        double fieldAngleRad = Math.atan2(targetY - RobotY, redHiveX - RobotX);
         double relativeDeg = Math.toDegrees(fieldAngleRad - RobotHeading);
 
         setAngleDeg(pickReachable(relativeDeg, getAngleDeg()));

@@ -2,12 +2,19 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.mechaninisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.mechaninisms.FlowerMech;
+import org.firstinspires.ftc.teamcode.mechaninisms.Intake;
+import org.firstinspires.ftc.teamcode.mechaninisms.Transfer;
+import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Outtake;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Rotatinator;
 
 public class RobotConstants {
-    public static Pose HIVE_POSE = new Pose(57.75840643274855, 6.862207602339179, Math.toRadians(-90));
-    public static Pose PARK_POSE = new Pose(7.695540935672524, 83.09429824561404, Math.toRadians(0));
-    public static Pose CORNER_POSE = new Pose(7.695540935672523, 133.98464912280704, Math.toRadians(180));
+    public static Pose IN_FRONT_OF_HIVE_POSE = new Pose(53, 8, Math.toRadians(90));
+    public static Pose PARK_POSE = new Pose(8, 102.5, Math.toRadians(0));
+    public static Pose CORNER_POSE = new Pose(8, 135, Math.toRadians(0));
+
+
     public void build() {
         Rotatinator.CENTER_POSITION = 0.5;
         Rotatinator.GEAR_RATIO = 1;
@@ -15,5 +22,20 @@ public class RobotConstants {
         Rotatinator.maxDeg = 360;
         Rotatinator.minDeg = -360;
         Rotatinator.REVERSED = false;
+
+        Rotatinator.redHiveX = 57.85;
+        Rotatinator.redHiveY_Upper = 88.41;
+        Rotatinator.redHiveY_Lower = 53.09;
+
+        Outtake.outtakeSpeed = 500;
+
+        Intake.intakeSpeed = 0.9;
+
+        Transfer.transferSpeed = 0.8;
+
+        FlowerMech.fmlDownPos = 0.0275;
+        FlowerMech.fmrDownPos = 0.9725;
+        FlowerMech.fmlUpPos = 0.09;
+        FlowerMech.fmrUpPos = 0.91;
     }
 }
