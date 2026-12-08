@@ -1,37 +1,43 @@
 package org.firstinspires.ftc.teamcode.mechaninisms;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
 public class FlowerMech {
-    private HardwareMap hardwareMap;
+    public final Servo flowerMechLeftServo;
+    public final Servo flowerMechRightServo;
     private final Robot robot;
-    public final Servo fml, fmr;
-    public static double FLOWERMECH_UP_POSITION, FLOWERMECH_DOWN_POSITION;
 
+
+    public static double fmlDownPos;
+    public static double fmrDownPos;
+    public static double fmlUpPos;
+    public static double fmrUpPos;
 
     public FlowerMech(HardwareMap hardwareMap, Robot robotRef) {
         robot = robotRef;
 
-        fml = hardwareMap.get(Servo.class, "fml");
-        fmr = hardwareMap.get(Servo.class, "fmr");
-
-        fmr.setDirection(Servo.Direction.FORWARD);
-        fml.setDirection(Servo.Direction.REVERSE);
+        flowerMechLeftServo = hardwareMap.get(Servo.class, "fml");
+        flowerMechRightServo = hardwareMap.get(Servo.class, "fmr");
     }
 
     public void runFlowerMech(boolean toggleFlowerMech) {
         if (toggleFlowerMech) {
-            robot.isFlowerMechUp = !robot.isFlowerMechUp;
+            robot.isFlowerMechDown = !robot.isFlowerMechDown;
         }
-        if (robot.isFlowerMechUp) {
-            fml.setPosition(FLOWERMECH_UP_POSITION);
-            fmr.setPosition(FLOWERMECH_UP_POSITION);
+
+        if (robot.isFlowerMechDown) {
+            flowerMechLeftServo.setPosition(fmlDownPos);
+            flowerMechRightServo.setPosition(fmrDownPos);
         } else {
-            fml.setPosition(FLOWERMECH_DOWN_POSITION);
-            fmr.setPosition(FLOWERMECH_DOWN_POSITION);
+            flowerMechLeftServo.setPosition(fmlUpPos);
+            flowerMechRightServo.setPosition(fmrUpPos);
         }
     }
+
 }
