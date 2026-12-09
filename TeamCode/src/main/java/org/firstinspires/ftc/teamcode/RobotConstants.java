@@ -33,9 +33,9 @@ public class RobotConstants {
 
         Transfer.transferSpeed = 0.8;
 
-        FlowerMech.fmlDownPos = 0.0275;
-        FlowerMech.fmrDownPos = 0.9725;
-        FlowerMech.fmlUpPos = 0.09;
-        FlowerMech.fmrUpPos = 0.91;
+        FlowerMech.fmlDownPos = 0.035;
+        FlowerMech.fmrDownPos = 0.911;
+        FlowerMech.fmlUpPos = 0.1;
+        FlowerMech.fmrUpPos = 0.856;
     }
 }

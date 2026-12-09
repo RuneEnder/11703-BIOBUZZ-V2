@@ -31,11 +31,28 @@ public class DriveCode extends LinearOpMode {
         while (opModeIsActive() && !isStopRequested()) {
             robot.runRobot(gamepadController, false);
 
+            if (gamepad1.dpadDownWasPressed()) {
+                robot.flowerMech.fmlUpPos -= 0.005;
+//                robot.flowerMech.fmrDownPos += 0.01;
+            } else if (gamepad1.dpadUpWasPressed()) {
+                robot.flowerMech.fmlUpPos += 0.005;
+//                robot.flowerMech.fmrDownPos -= 0.01;
+            }
 
+            if (gamepad1.dpadLeftWasPressed()) {
+//                robot.flowerMech.fmlUpPos -= 0.001;
+                robot.flowerMech.fmrUpPos += 0.005;
+            } else if (gamepad1.dpadRightWasPressed()) {
+//                robot.flowerMech.fmlDownPos += 0.001;
+                robot.flowerMech.fmrUpPos -= 0.005;
+            }
 
 
             telemetry.addData("Pose: ", robot.follower.pose().toString());
             telemetry.addData("Servo Degrees", rotatinator.getAngleDeg());
+            telemetry.addData("fml Pos: ", robot.flowerMech.flowerMechLeftServo.getPosition());
+            telemetry.addData("fmr Pos: ", robot.flowerMech.flowerMechRightServo.getPosition());
+            telemetry.addData("isDown: ", robot.isFlowerMechDown);
 
             telemetry.update();
         }

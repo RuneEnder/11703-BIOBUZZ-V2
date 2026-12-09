@@ -35,61 +35,63 @@ public class MainAuto extends OpMode {
     private Pose startPose = poseFactory.of(RobotConstants.PARK_POSE.x(), RobotConstants.PARK_POSE.y(), Math.toDegrees(RobotConstants.PARK_POSE.heading()));
     private final Pose shootPose_Upper = poseFactory.of(58, 118, -90);
     private final Pose shootPose_Lower = poseFactory.of(58, 23, 90);
-    private Pose shootPose = shootPose_Upper;
     private Pose endPose = poseFactory.of(RobotConstants.PARK_POSE.x(), RobotConstants.PARK_POSE.y(), Math.toDegrees(RobotConstants.PARK_POSE.heading()));
     private final Pose midPose = poseFactory.of(8.5, 70.75, 0);
 
     private final Pose midPoseLowerControlPoint = poseFactory.of(13.4364, 26.6457, 0);
     private final Pose midPoseUpperControlPoint = poseFactory.of(11.3218, 118.2771, 0);
 
-    private final Pose pickupPos1 = poseFactory.of(24, 7, 180);
-    private final Pose pickupPos2 = poseFactory.of(9, 7, 180);
+    private final Pose gardenPos1 = poseFactory.of(24, 7, 180);
+    private final Pose gardenPos2 = poseFactory.of(9, 7, 180);
+    private final Pose flowerPosNorth = poseFactory.of(16.2,46.66667,180);
+    private final Pose flowerPosWest = poseFactory.of(46.66667,125.75,90);
 
-    double pickup1ToPickup2_Delay = 1000;
+
+
+    double garden1ToGarden2Delay = 1000;
     double shootingTime = 2000;
-
     double intakeOnDelay = 200;
 
     public Robot robot;
     GamepadController gamepadController;
 
 
-    private Path startToShootPath() {
-        return line(startPose, shootPose).linear(startPose, shootPose);
-    }
-
     private Path startToMidPath(boolean isUpper) {
         return curve(startPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(startPose, midPose);
     }
 
-    private Path midToShootPath(boolean isUpper) {
-        return curve(midPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), shootPose).linear(midPose, shootPose);
-    }
-
-    private Path shootToMidPath(boolean isUpper) {
-        return curve(shootPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(shootPose, midPose);
-    }
     private Path midToEndPath(boolean isUpper) {
         return curve(midPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), endPose).linear(midPose, endPose);
-    }
-
-
-    private Path shootToEndPath() {
-        return line(shootPose, endPose).linear(shootPose, endPose);
     }
 
     private Path startToEndPath() {
         return line(startPose, endPose).linear(startPose, endPose);
     }
 
-    private Path shootToPickup1Path() { return line(shootPose, pickupPos1).linear(shootPose, pickupPos1); }
-    private Path midToPickup1Path() {
-        return curve(midPose, (midPoseLowerControlPoint), pickupPos1).linear(midPose, pickupPos1);
+    private Path shootLowerToWestFlowerPath() {
+        return line(shootPose_Lower, flowerPosWest).linear(shootPose_Lower, flowerPosWest);
     }
 
-    private Path pickup1ToPickup2Path() { return line(pickupPos1, pickupPos2).linear(pickupPos1, pickupPos2); }
-    private Path pickup2ToShoot() { return line(pickupPos2, shootPose).linear(pickupPos2, shootPose); }
-    private Path pickup2ToMidPath() { return curve(pickupPos2, (midPoseLowerControlPoint), midPose).linear(pickupPos2, midPose); }
+
+    private Path shootUpperToNorthFlowerPath() {
+        return line(shootPose_Upper, flowerPosNorth).linear(shootPose_Upper, flowerPosNorth);
+    }
+
+    private Path northFlowerToShootUpperPath() {
+        return line(flowerPosNorth, shootPose_Upper).linear(flowerPosNorth, shootPose_Upper);
+    }
+
+    private Path garden2ToShootLower() {
+        return line(gardenPos2, shootPose_Lower).linear(gardenPos2, shootPose_Lower);
+    }
+
+    private Path garden1ToGarden2Path() {
+        return line(gardenPos1, gardenPos2).linear(gardenPos1, gardenPos2);
+    }
+
+
+
+
 
 
 
@@ -114,132 +116,83 @@ public class MainAuto extends OpMode {
     }
 
 
-    private Command followShootToEndPath() {
-        return conditional (
-                () -> ((samePose(shootPose, shootPose_Lower) && !samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE)) || (samePose(shootPose, shootPose_Upper) && samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE))),
-
-                sequential(
-                    follow(follower, shootToMidPath(shootPose.y() > 70.75)),
-                    waitMs(200),
-                    follow(follower, midToEndPath(endPose.y() > 70.75))
-                ),
-
-                follow(follower, shootToEndPath())
-        );
-    }
 
 
-
-
-
-    private Command followPickupPath() {
+    private Command flowerRoutine() {
         return sequential(
-            conditional(
-                () -> (samePose(shootPose, shootPose_Lower)),
-
-                // TRUE: Is bottom half of field
-                follow(follower, shootToPickup1Path()),
-
-                // FALSE: Is top half of field
-                sequential(
-                        follow(follower, shootToMidPath(true)),
-                        follow(follower, midToPickup1Path())
-                )
-            ),
-
-            instant(() -> robot.isIntakeActive = true),
-
-            waitMs(intakeOnDelay),
-
-            follow(follower, pickup1ToPickup2Path()),
-
-            waitMs(pickup1ToPickup2_Delay),
-
-            instant(() -> robot.isIntakeActive = false),
-
-            conditional(
-                () -> (samePose(shootPose, shootPose_Lower)),
-
-                // TRUE: Is bottom half of field
-                follow(follower, pickup2ToShoot()),
-
-                // FALSE: Is top half of field
-                sequential(
-                        follow(follower, pickup2ToMidPath()),
-                        follow(follower, midToShootPath(true))
-                )
-            )
-
+                waitMs(1000)
         );
     }
+
+    private Command gardenRoutine() {
+        return sequential(
+                instant(() -> robot.isIntakeActive = true),
+
+                waitMs(intakeOnDelay),
+
+                follow(follower, garden1ToGarden2Path()),
+
+                waitMs(garden1ToGarden2Delay),
+
+                instant(() -> robot.isIntakeActive = false)
+        );
+    }
+
+
 
 
     private Command autoRoutine() {
         return conditional(
-                () -> (robot.autonomousPollenShot == 0),
+            () -> (robot.autonomousPollenShot == 0),
 
-                // TRUE: Shoot 0 pollen
-                conditional (
-                        () -> ((samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && !samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE)) || (!samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE))),
+            // TRUE: Shoot 0 pollen
+            conditional (
+                    () -> ((samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && !samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE)) || (!samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE))),
 
-                        sequential(
-                                follow(follower, startToMidPath(startPose.y() > 70.75)),
-                                waitMs(200),
-                                follow(follower, midToEndPath(endPose.y() > 70.75))
-                        ),
+                    // TRUE: Must go far spot
+                    followSafe(startPose, endPose),
 
-                        follow(follower, startToEndPath())
-                ),
+                    // FALSE: close spot
+                    follow(follower, startToEndPath())
+            ),
 
+            // FALSE: Shoot multiple pollen
+            sequential(
+                followSafe(startPose, shootPose_Lower),
+                shootRoutine(),
 
-                // FALSE: Shoot nonzero amount
                 conditional(
-                        () -> robot.autonomousWillShootAtCloseHive,
+                    () -> (robot.autonomousPollenShot == 1),
 
-                        // TRUE: Shoot at the close side
-                        sequential(
-                                follow(follower, startToShootPath()),
-                                shootRoutine(),
-                                conditional(
-                                        () -> (robot.autonomousPollenShot == 8),
+                    // TRUE: 4 pollen auto
+                    followSafe(shootPose_Lower, robot.autonomousEndPose),
 
-                                        // TRUE: 8 ball auto
-                                        sequential(
-                                                followPickupPath(),
-                                                shootRoutine(),
-                                                followShootToEndPath()
-                                        ),
-
-
-                                        // FALSE: 4 ball auto
-                                        followShootToEndPath()
-                                )
-                        ),
-
-
-                        // FALSE: Go to the far side
-                        sequential(
-                                follow(follower, startToMidPath(startPose.y() > 70.75)),
-                                follow(follower, midToShootPath(shootPose.y() > 70.75)),
-                                shootRoutine(),
-                                conditional(
-                                        () -> (robot.autonomousPollenShot == 8),
-
-                                        // TRUE: 8 ball auto
-                                        sequential(
-                                                followPickupPath(),
-                                                shootRoutine(),
-                                                followShootToEndPath()
-                                        ),
-
-
-                                        // FALSE: 4 ball auto
-                                        followShootToEndPath()
-                                )
-                        )
+                    // FALSE: 20 pollen auto
+                    sequential(
+                        follow(follower, shootLowerToWestFlowerPath()),
+                        flowerRoutine(),
+                        followSafe(flowerPosWest, shootPose_Upper),
+                        shootRoutine(),
+                        follow(follower, shootUpperToNorthFlowerPath()),
+                        flowerRoutine(),
+                        follow(follower, northFlowerToShootUpperPath()),
+                        shootRoutine(),
+                        followSafe(shootPose_Upper, gardenPos1),
+                        gardenRoutine(),
+                        follow(follower, garden2ToShootLower()),
+                        shootRoutine(),
+                        followSafe(shootPose_Lower, robot.autonomousEndPose)
+                    )
                 )
+            )
         );
     }
+
+
+
+
+
+
 
 
     @Override
@@ -255,6 +208,7 @@ public class MainAuto extends OpMode {
     }
 
 
+
     @Override
     public void init_loop() {
         robot.RunMenu(gamepadController, true);
@@ -268,20 +222,10 @@ public class MainAuto extends OpMode {
 
             startPose = selectedStartPose;
             follower.setPose(startPose);
+
         }
 
 
-
-
-        if (robot.autonomousWillShootAtCloseHive && robot.startingPosition.equals(Robot.StartingPosition.IN_FRONT_OF_HIVE)) {
-            shootPose = shootPose_Lower;
-        } else if (!robot.autonomousWillShootAtCloseHive && robot.startingPosition.equals(Robot.StartingPosition.IN_FRONT_OF_HIVE)) {
-            shootPose = shootPose_Upper;
-        } else if (robot.autonomousWillShootAtCloseHive && !robot.startingPosition.equals(Robot.StartingPosition.IN_FRONT_OF_HIVE)) {
-            shootPose = shootPose_Upper;
-        } else if (!robot.autonomousWillShootAtCloseHive && !robot.startingPosition.equals(Robot.StartingPosition.IN_FRONT_OF_HIVE)) {
-            shootPose = shootPose_Lower;
-        }
 
 
         Pose selectedEndPose = robot.autonomousEndPose;
@@ -297,10 +241,16 @@ public class MainAuto extends OpMode {
     }
 
 
+
+
+
     @Override
     public void start() {
         schedule(autoRoutine());
     }
+
+
+
 
 
     @Override
@@ -320,6 +270,7 @@ public class MainAuto extends OpMode {
         telemetry.update();
     }
 
+
     private boolean samePose(Pose a, Pose b) {
         if (a == null || b == null) return false;
 
@@ -327,4 +278,22 @@ public class MainAuto extends OpMode {
                 Math.abs(a.y() - b.y()) < 0.01 &&
                 Math.abs(a.heading() - b.heading()) < 0.01;
     }
+
+
+
+    private Command followSafe(Pose pose1, Pose pose2) {
+        return conditional(
+                () -> ((pose1.y() <= 70.75 && pose2.y() >= 70.75) || (pose1.y() >= 70.75 && pose2.y() <= 70.75)),
+
+                // TRUE: opposite sides of field
+                sequential(
+                    follow(follower, curve(pose1, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(pose1, pose2)),
+                    follow(follower, curve(pose1, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(pose1, pose2))
+                ),
+
+                // FALSE: same side of field
+                follow(follower, line(pose1, pose2).linear(pose1, pose2))
+        );
+    }
+
 }

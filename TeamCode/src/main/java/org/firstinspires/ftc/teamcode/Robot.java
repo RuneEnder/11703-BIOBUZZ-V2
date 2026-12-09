@@ -28,10 +28,9 @@ public class Robot {
     }
 
     public StartingPosition startingPosition = StartingPosition.PARK;
-    public Pose startPose = RobotConstants.PARK_POSE;
+    public Pose startPose = RobotConstants.IN_FRONT_OF_HIVE_POSE;
     public Pose autonomousEndPose = RobotConstants.PARK_POSE;
-    public int autonomousPollenShot = 4;
-    public boolean autonomousWillShootAtCloseHive = true;
+    public int autonomousPollenShot = 2;
     private static HardwareMap hardwareMap;
     public static Drivetrain drive;
     public static Intake intake;
@@ -153,45 +152,26 @@ public class Robot {
 
                 break;
             case 1:
-                telemetry.addData("Shoot 4 Pollen?", " ");
+                telemetry.addData("Shoot 0, 4, 20 Pollen?", " ");
                 telemetry.addData("Dpad Up /Down", " ");
                 telemetry.addData(" ", " ");
 
                 telemetry.addData("0 Pollen: ", (autonomousPollenShot == 0 ? "Yes" : "No"));
-                telemetry.addData("4 Pollen: ", (autonomousPollenShot == 4 ? "Yes" : "No"));
-                telemetry.addData("8 Pollen: ", (autonomousPollenShot == 8 ? "Yes" : "No"));
+                telemetry.addData("4 Pollen: ", (autonomousPollenShot == 1 ? "Yes" : "No"));
+                telemetry.addData("20 Pollen: ", (autonomousPollenShot == 2? "Yes" : "No"));
 
                 if (gamepadController.menuUp()) {
-                    autonomousPollenShot += 4;
+                    autonomousPollenShot += 1;
 
-                    if (autonomousPollenShot > 8) { autonomousPollenShot = 0; }
+                    if (autonomousPollenShot > 2) { autonomousPollenShot = 0; }
                 }
 
                 if (gamepadController.menuDown()) {
-                    autonomousPollenShot -= 4;
+                    autonomousPollenShot -= 1;
 
-                    if (autonomousPollenShot < 0) { autonomousPollenShot = 8; }
+                    if (autonomousPollenShot < 0) { autonomousPollenShot = 2; }
                 }
 
-
-
-                if (gamepadController.nextMenuOption()) {
-                    if (autonomousPollenShot == 0) {
-                        stageOfMenu += 2;
-                    } else {
-                        stageOfMenu++;
-                    }
-                }
-
-                break;
-            case 2:
-                telemetry.addData("Fire at the closest hive position?", " ");
-                telemetry.addData("Green: Yes   -   Red: No", " ");
-                telemetry.addData(" ", " ");
-                telemetry.addData("Will use ", (autonomousWillShootAtCloseHive ? "closest hive pos" : "furthest hive pos"));
-
-                if (gamepadController.inputYes()) { autonomousWillShootAtCloseHive = true; }
-                if (gamepadController.inputNo()) { autonomousWillShootAtCloseHive = false; }
 
 
                 if (gamepadController.nextMenuOption()) {
@@ -199,8 +179,7 @@ public class Robot {
                 }
 
                 break;
-
-            case 3:
+            case 2:
                 telemetry.addData("Set Ending Position", " ");
                 telemetry.addData(" ", " ");
 
