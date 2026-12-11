@@ -18,7 +18,7 @@ public class Outtake {
         robot = robotRef;
 
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtake");
-        outtakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        outtakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         outtakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 

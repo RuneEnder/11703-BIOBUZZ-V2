@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.mechaninisms.Intake;
 import org.firstinspires.ftc.teamcode.mechaninisms.Transfer;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Outtake;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Rotatinator;
+import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Stopper;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utils.commands.AllianceColor;
 import org.firstinspires.ftc.teamcode.utils.commands.GamepadController;
@@ -28,7 +29,7 @@ public class Robot {
     }
 
     public StartingPosition startingPosition = StartingPosition.PARK;
-    public Pose startPose = RobotConstants.IN_FRONT_OF_HIVE_POSE;
+    public Pose startPose = RobotConstants.PARK_POSE;
     public Pose autonomousEndPose = RobotConstants.PARK_POSE;
     public int autonomousPollenShot = 2;
     private static HardwareMap hardwareMap;
@@ -38,13 +39,14 @@ public class Robot {
     public static Transfer transfer;
     public static Rotatinator rotatinator;
     public static FlowerMech flowerMech;
+    public static Stopper stopper;
     public Follower follower;
 
     public boolean isIntakeActive = false;
     public boolean isTransferActive = false;
     public boolean isOuttakeActive = false;
     public boolean isFlowerMechDown = false;
-
+    public boolean isStopperOut = true;
     private int stageOfMenu = 0;
 
 
@@ -59,12 +61,16 @@ public class Robot {
         constants.build();
 
         follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+        follower.update();
+
         drive = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap, this);
         outtake = new Outtake(hardwareMap,this);
         transfer = new Transfer(hardwareMap, this);
         rotatinator = new Rotatinator(hardwareMap, follower);
         flowerMech = new FlowerMech(hardwareMap, this);
+        stopper = new Stopper(hardwareMap, this);
     }
 
 
@@ -82,7 +88,7 @@ public class Robot {
         outtake.runOuttake(gamepadController.toggleOuttakeButton());
         transfer.runTransfer();
         flowerMech.runFlowerMech(gamepadController.toggleFlowerMech());
-
+        stopper.runStopper(gamepadController.toggleStopper());
         rotatinator.rotateTurret();
     }
 
@@ -109,16 +115,19 @@ public class Robot {
 
                     startPose = RobotConstants.CORNER_POSE;
                     follower.setPose(startPose);
+                    follower.update();
                 } else if (gamepadController.setStartPoseToHive()) {
                     startingPosition = StartingPosition.IN_FRONT_OF_HIVE;
 
                     startPose = RobotConstants.IN_FRONT_OF_HIVE_POSE;
                     follower.setPose(startPose);
+                    follower.update();
                 } else if (gamepadController.setStartPoseToPark()) {
                     startingPosition = StartingPosition.PARK;
 
                     startPose = RobotConstants.PARK_POSE;
                     follower.setPose(startPose);
+                    follower.update();
                 }
 
                 if (isAutonomous && gamepadController.nextMenuOption()) {
@@ -152,13 +161,13 @@ public class Robot {
 
                 break;
             case 1:
-                telemetry.addData("Shoot 0, 4, 20 Pollen?", " ");
+                telemetry.addData("Shoot 0, 4, 16 Pollen?", " ");
                 telemetry.addData("Dpad Up /Down", " ");
                 telemetry.addData(" ", " ");
 
                 telemetry.addData("0 Pollen: ", (autonomousPollenShot == 0 ? "Yes" : "No"));
                 telemetry.addData("4 Pollen: ", (autonomousPollenShot == 1 ? "Yes" : "No"));
-                telemetry.addData("20 Pollen: ", (autonomousPollenShot == 2? "Yes" : "No"));
+                telemetry.addData("16 Pollen: ", (autonomousPollenShot == 2? "Yes" : "No"));
 
                 if (gamepadController.menuUp()) {
                     autonomousPollenShot += 1;

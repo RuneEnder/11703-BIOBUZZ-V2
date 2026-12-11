@@ -32,6 +32,7 @@ public class GamepadController {
     public boolean toggleFlowerMech() { return gamepad1.aWasPressed(); }
     public boolean toggleReverseIntakeButton() { return gamepad1.right_trigger <= 0.1; } // NOT RISING EDGE
     public boolean toggleReverseOuttakeButton() { return gamepad1.left_trigger <= 0.1; } // NOT RISING EDGE
+    public boolean toggleStopper() { return gamepad1.xWasPressed(); }
 
 
 

@@ -43,10 +43,11 @@ public class MainAuto extends OpMode {
 
     private final Pose gardenPos1 = poseFactory.of(24, 7, 180);
     private final Pose gardenPos2 = poseFactory.of(9, 7, 180);
-    private final Pose flowerPosNorth = poseFactory.of(16.2,46.66667,180);
-    private final Pose flowerPosWest = poseFactory.of(46.66667,125.75,90);
+    private final Pose flowerPosWest = poseFactory.of(16.2,46.66667,180);
+    private final Pose flowerPosNorth = poseFactory.of(46.66667,125.75,90);
 
-
+    double flowerPickupMoveForwardDistance = 3;
+    double percentageThatRobotSlowsForPickup = 0.6;
 
     double garden1ToGarden2Delay = 1000;
     double shootingTime = 2000;
@@ -56,13 +57,6 @@ public class MainAuto extends OpMode {
     GamepadController gamepadController;
 
 
-    private Path startToMidPath(boolean isUpper) {
-        return curve(startPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(startPose, midPose);
-    }
-
-    private Path midToEndPath(boolean isUpper) {
-        return curve(midPose, (isUpper ? midPoseUpperControlPoint : midPoseLowerControlPoint), endPose).linear(midPose, endPose);
-    }
 
     private Path startToEndPath() {
         return line(startPose, endPose).linear(startPose, endPose);
@@ -118,23 +112,41 @@ public class MainAuto extends OpMode {
 
 
 
-    private Command flowerRoutine() {
+    private Command flowerRoutine(Pose currentPose) {
         return sequential(
-                waitMs(1000)
+            instant(() -> robot.isIntakeActive = true),
+
+            waitMs(intakeOnDelay),
+
+            follow(follower, line(currentPose, flowerRoutine_MoveForwards(currentPose)).linear(currentPose, flowerRoutine_MoveForwards(currentPose)).with(
+                            Constants.foresightConfig.maxPathSpeed.at(percentageThatRobotSlowsForPickup)
+            )),
+
+            waitMs(garden1ToGarden2Delay),
+
+            instant(() -> robot.isIntakeActive = false),
+
+            follow(follower, line(flowerRoutine_MoveForwards(currentPose), currentPose).linear(flowerRoutine_MoveForwards(currentPose), currentPose))
         );
+    }
+
+    private Pose flowerRoutine_MoveForwards(Pose currentPose) {
+        return poseFactory.of(currentPose.x() - (currentPose.heading() == 180 ? flowerPickupMoveForwardDistance : 0), currentPose.y() + (currentPose.heading() == 180 ? flowerPickupMoveForwardDistance : 0), currentPose.heading());
     }
 
     private Command gardenRoutine() {
         return sequential(
-                instant(() -> robot.isIntakeActive = true),
+            instant(() -> robot.isIntakeActive = true),
 
-                waitMs(intakeOnDelay),
+            waitMs(intakeOnDelay),
 
-                follow(follower, garden1ToGarden2Path()),
+            follow(follower, garden1ToGarden2Path().with(
+                    Constants.foresightConfig.maxPathSpeed.at(percentageThatRobotSlowsForPickup)
+            )),
 
-                waitMs(garden1ToGarden2Delay),
+            waitMs(garden1ToGarden2Delay),
 
-                instant(() -> robot.isIntakeActive = false)
+            instant(() -> robot.isIntakeActive = false)
         );
     }
 
@@ -167,14 +179,14 @@ public class MainAuto extends OpMode {
                     // TRUE: 4 pollen auto
                     followSafe(shootPose_Lower, robot.autonomousEndPose),
 
-                    // FALSE: 20 pollen auto
+                    // FALSE: 16 pollen auto
                     sequential(
                         follow(follower, shootLowerToWestFlowerPath()),
-                        flowerRoutine(),
+                        flowerRoutine(flowerPosWest),
                         followSafe(flowerPosWest, shootPose_Upper),
                         shootRoutine(),
                         follow(follower, shootUpperToNorthFlowerPath()),
-                        flowerRoutine(),
+                        flowerRoutine(flowerPosNorth),
                         follow(follower, northFlowerToShootUpperPath()),
                         shootRoutine(),
                         followSafe(shootPose_Upper, gardenPos1),

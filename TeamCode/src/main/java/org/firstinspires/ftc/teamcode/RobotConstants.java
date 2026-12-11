@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.mechaninisms.Intake;
 import org.firstinspires.ftc.teamcode.mechaninisms.Transfer;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Outtake;
 import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Rotatinator;
+import org.firstinspires.ftc.teamcode.mechaninisms.shooter.Stopper;
 
 public class RobotConstants {
     public static Pose IN_FRONT_OF_HIVE_POSE = new Pose(53, 8, Math.toRadians(90));
@@ -16,9 +17,9 @@ public class RobotConstants {
 
 
     public void build() {
-        Rotatinator.CENTER_POSITION = 0.5;
+        Rotatinator.CENTER_POSITION = 0.4605;
         Rotatinator.GEAR_RATIO = 1;
-        Rotatinator.SERVO_RANGE_DEG  = 1263.6;
+        Rotatinator.SERVO_RANGE_DEG = 1620; // Was 1263.6
         Rotatinator.maxDeg = 360;
         Rotatinator.minDeg = -360;
         Rotatinator.REVERSED = false;
@@ -37,5 +38,8 @@ public class RobotConstants {
         FlowerMech.fmrDownPos = 0.911;
         FlowerMech.fmlUpPos = 0.1;
         FlowerMech.fmrUpPos = 0.856;
+
+        Stopper.stopperOutPos = 0.045;
+        Stopper.stopperInPos = 0.28;
     }
 }

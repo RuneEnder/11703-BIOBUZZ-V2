@@ -32,27 +32,39 @@ public class DriveCode extends LinearOpMode {
             robot.runRobot(gamepadController, false);
 
             if (gamepad1.dpadDownWasPressed()) {
-                robot.flowerMech.fmlUpPos -= 0.005;
+                FlowerMech.fmlUpPos -= 0.005;
+                Robot.flowerMech.flowerMechLeftServo.setPosition(FlowerMech.fmrUpPos);
 //                robot.flowerMech.fmrDownPos += 0.01;
             } else if (gamepad1.dpadUpWasPressed()) {
-                robot.flowerMech.fmlUpPos += 0.005;
+                FlowerMech.fmlUpPos += 0.005;
+                Robot.flowerMech.flowerMechLeftServo.setPosition(FlowerMech.fmrUpPos);
 //                robot.flowerMech.fmrDownPos -= 0.01;
             }
 
             if (gamepad1.dpadLeftWasPressed()) {
 //                robot.flowerMech.fmlUpPos -= 0.001;
-                robot.flowerMech.fmrUpPos += 0.005;
+                FlowerMech.fmrUpPos += 0.005;
+                Robot.flowerMech.flowerMechRightServo.setPosition(FlowerMech.fmrUpPos);
             } else if (gamepad1.dpadRightWasPressed()) {
 //                robot.flowerMech.fmlDownPos += 0.001;
-                robot.flowerMech.fmrUpPos -= 0.005;
+                FlowerMech.fmrUpPos -= 0.005;
+                Robot.flowerMech.flowerMechRightServo.setPosition(FlowerMech.fmrUpPos);
+
             }
+
+//            if (gamepad1.bWasPressed()) {
+//                rotatinator.Rotator.setPosition(rotatinator.Rotator.getPosition() + 0.00833333333);
+//            } else if (gamepad1.xWasPressed()) {
+//                rotatinator.Rotator.setPosition(rotatinator.Rotator.getPosition() - 0.00833333333);
+//            }
 
 
             telemetry.addData("Pose: ", robot.follower.pose().toString());
             telemetry.addData("Servo Degrees", rotatinator.getAngleDeg());
-            telemetry.addData("fml Pos: ", robot.flowerMech.flowerMechLeftServo.getPosition());
-            telemetry.addData("fmr Pos: ", robot.flowerMech.flowerMechRightServo.getPosition());
-            telemetry.addData("isDown: ", robot.isFlowerMechDown);
+            telemetry.addData("Servo pos", rotatinator.Rotator.getPosition());
+            telemetry.addData("fml Pos: ", Robot.flowerMech.flowerMechLeftServo.getPosition());
+            telemetry.addData("fmr Pos: ", Robot.flowerMech.flowerMechRightServo.getPosition());
+            telemetry.addData("is flowerMech down?: ", robot.isFlowerMechDown);
 
             telemetry.update();
         }
