@@ -60,8 +60,10 @@ public class Robot {
         telemetry = telemetryRef;
         constants.build();
 
+        Pose pose = new Pose(0, 0, 0);
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);
+        follower.setPose(pose); //CHANGE BACK TO startPose
         follower.update();
 
         drive = new Drivetrain(hardwareMap);
@@ -89,7 +91,8 @@ public class Robot {
         transfer.runTransfer();
         flowerMech.runFlowerMech(gamepadController.toggleFlowerMech());
         stopper.runStopper(gamepadController.toggleStopper());
-        rotatinator.rotateTurret();
+        rotatinator.rotateTurretToTarget(0,0);
+        //rotatinator.rotateTurret(); UNCOMMENT THIS WHEN TESTING IS DONE
     }
 
 

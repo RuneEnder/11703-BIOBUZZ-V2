@@ -84,6 +84,18 @@ public class Rotatinator {
         return getAngleDeg();
     }
 
+    public double rotateTurretToTarget(double targetX,double targetY ) {
+        double RobotX = follower.pose().x();
+        double RobotY = follower.pose().y();
+        double RobotHeading = follower.pose().heading();   // radians
+
+        double fieldAngleRad = Math.atan2(targetY - RobotY, targetX - RobotX);
+        double relativeDeg = Math.toDegrees(fieldAngleRad - RobotHeading);
+
+        setAngleDeg(pickReachable(relativeDeg, getAngleDeg()));
+        return getAngleDeg();
+    }
+
     // ---- Tracking ----
 
     /**
