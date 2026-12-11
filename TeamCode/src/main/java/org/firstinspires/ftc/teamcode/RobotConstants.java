@@ -40,6 +40,6 @@ public class RobotConstants {
         FlowerMech.fmrUpPos = 0.856;
 
         Stopper.stopperOutPos = 0.045;
-        Stopper.stopperInPos = 0.28;
+        Stopper.stopperInPos = 0.26;
     }
 }
