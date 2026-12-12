@@ -20,11 +20,12 @@ public class Transfer {
         transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void runTransfer() {
+    public void runTransfer(boolean toggleReverseIntakeButton) {
         robot.isTransferActive = robot.isIntakeActive;
 
         if (robot.isTransferActive) {
-            transferMotor.setPower(transferSpeed);
+            transferMotor.setPower(transferSpeed* (toggleReverseIntakeButton ? -0.4 : 1));
+
         } else {
             transferMotor.setPower(0);
         }

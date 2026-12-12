@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
+import static org.firstinspires.ftc.teamcode.Robot.outtake;
 import static org.firstinspires.ftc.teamcode.Robot.rotatinator;
 
 import com.pedropathing.follower.Follower;
@@ -43,13 +44,10 @@ public class DriveCode extends LinearOpMode {
 
             if (gamepad1.dpadLeftWasPressed()) {
 //                robot.flowerMech.fmlUpPos -= 0.001;
-                FlowerMech.fmrUpPos += 0.005;
-                Robot.flowerMech.flowerMechRightServo.setPosition(FlowerMech.fmrUpPos);
+                outtake.outtakeSpeed += 25;
             } else if (gamepad1.dpadRightWasPressed()) {
 //                robot.flowerMech.fmlDownPos += 0.001;
-                FlowerMech.fmrUpPos -= 0.005;
-                Robot.flowerMech.flowerMechRightServo.setPosition(FlowerMech.fmrUpPos);
-
+                outtake.outtakeSpeed -= 25;
             }
 
 //            if (gamepad1.bWasPressed()) {
@@ -61,6 +59,7 @@ public class DriveCode extends LinearOpMode {
 
             telemetry.addData("Pose: ", robot.follower.pose().toString());
             telemetry.addData("Servo Degrees", rotatinator.getAngleDeg());
+            telemetry.addData("Outtake", outtake.outtakeMotor.getVelocity());
             telemetry.addData("Servo pos", rotatinator.Rotator.getPosition());
             telemetry.addData("fml Pos: ", Robot.flowerMech.flowerMechLeftServo.getPosition());
             telemetry.addData("fmr Pos: ", Robot.flowerMech.flowerMechRightServo.getPosition());

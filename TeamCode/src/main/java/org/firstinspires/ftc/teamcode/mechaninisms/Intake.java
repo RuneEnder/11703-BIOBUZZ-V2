@@ -22,13 +22,13 @@ public class Intake {
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void runIntake(boolean toggleIntake) {
+    public void runIntake(boolean toggleIntake, boolean toggleReverseIntakeButton) {
         if (toggleIntake) {
             robot.isIntakeActive = !robot.isIntakeActive;
         }
 
         if (robot.isIntakeActive) {
-            intakeMotor.setPower(intakeSpeed);
+            intakeMotor.setPower(intakeSpeed * (toggleReverseIntakeButton ? -0.4 : 1));
         } else {
             intakeMotor.setPower(0);
         }

@@ -22,12 +22,12 @@ public class Outtake {
         outtakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void runOuttake(boolean toggleOuttake) {
+    public void runOuttake(boolean toggleOuttake, boolean toggleReverseOuttake) {
         if (toggleOuttake) {
             robot.isOuttakeActive = !robot.isOuttakeActive;
         }
         if (robot.isOuttakeActive) {
-            outtakeMotor.setVelocity(outtakeSpeed);
+            outtakeMotor.setVelocity(outtakeSpeed * (toggleReverseOuttake ? -0.4 : 1));
         } else {
             outtakeMotor.setVelocity(0);
         }

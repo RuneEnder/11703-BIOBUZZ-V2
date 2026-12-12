@@ -47,6 +47,8 @@ public class Robot {
     public boolean isOuttakeActive = false;
     public boolean isFlowerMechDown = false;
     public boolean isStopperOut = true;
+    public boolean isRotatinatorActive = true;
+
     private int stageOfMenu = 0;
 
 
@@ -86,13 +88,20 @@ public class Robot {
             drive.runDrive(gamepadController.strafe(), gamepadController.drive(), gamepadController.turn());
         }
         follower.update();
-        intake.runIntake(gamepadController.toggleIntakeButton());
-        outtake.runOuttake(gamepadController.toggleOuttakeButton());
-        transfer.runTransfer();
+        intake.runIntake(gamepadController.toggleIntakeButton(), gamepadController.toggleReverseIntakeButton());
+        outtake.runOuttake(gamepadController.toggleOuttakeButton(), gamepadController.toggleReverseOuttakeButton());
+        transfer.runTransfer(gamepadController.toggleReverseIntakeButton());
         flowerMech.runFlowerMech(gamepadController.toggleFlowerMech());
         stopper.runStopper(gamepadController.toggleStopper());
-        rotatinator.rotateTurretToTarget(0,0);
-        //rotatinator.rotateTurret(); UNCOMMENT THIS WHEN TESTING IS DONE
+
+        if (gamepadController.toggleRotatinator()) {
+            isRotatinatorActive = !isRotatinatorActive;
+        }
+        if (isRotatinatorActive) {
+            rotatinator.rotateTurret();
+        } else {
+            rotatinator.SetPosition(0.5);
+        }
     }
 
 

@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utils.commands.GamepadController;
+import org.jetbrains.annotations.NotNull;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -26,6 +27,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 @Autonomous
 public class MainAuto extends OpMode {
@@ -59,7 +61,7 @@ public class MainAuto extends OpMode {
 
 
     private Path startToEndPath() {
-        return line(startPose, endPose).linear(startPose, endPose);
+            return line(startPose, endPose).linear(startPose, endPose);
     }
 
     private Path shootLowerToWestFlowerPath() {
@@ -131,7 +133,7 @@ public class MainAuto extends OpMode {
     }
 
     private Pose flowerRoutine_MoveForwards(Pose currentPose) {
-        return poseFactory.of(currentPose.x() - (currentPose.heading() == 180 ? flowerPickupMoveForwardDistance : 0), currentPose.y() + (currentPose.heading() == 90 ? flowerPickupMoveForwardDistance : 0), currentPose.heading());
+        return poseFactory.of(currentPose.x() - (currentPose.heading() == 180 ? flowerPickupMoveForwardDistance : 1), currentPose.y() + (currentPose.heading() == 90 ? flowerPickupMoveForwardDistance : 1), currentPose.heading());
     }
 
     private Command gardenRoutine() {
@@ -294,18 +296,20 @@ public class MainAuto extends OpMode {
 
 
     private Command followSafe(Pose pose1, Pose pose2) {
-        return conditional(
-                () -> ((pose1.y() <= 70.75 && pose2.y() >= 70.75) || (pose1.y() >= 70.75 && pose2.y() <= 70.75)),
+        if (pose1 != pose2 ) {
+            return  conditional(
+                    () -> ((pose1.y() <= 70.75 && pose2.y() >= 70.75) || (pose1.y() >= 70.75 && pose2.y() <= 70.75)),
 
-                // TRUE: opposite sides of field
-                sequential(
-                    follow(follower, curve(pose1, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(pose1, midPose)),
-                    follow(follower, curve(midPose, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(midPose, pose2))
-                ),
+                    // TRUE: opposite sides of field
+                    sequential(
+                            follow(follower, curve(pose1, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(pose1, midPose)),
+                            follow(follower, curve(midPose, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(midPose, pose2))
+                    ),
 
-                // FALSE: same side of field
-                follow(follower, line(pose1, pose2).linear(pose1, pose2))
-        );
+                    // FALSE: same side of field
+                    follow(follower, line(pose1, pose2).linear(pose1, pose2))
+            );
+        }
+        return hold(follower);
     }
-
 }

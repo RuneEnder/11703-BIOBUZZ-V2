@@ -20,9 +20,7 @@ public class Stopper {
     }
 
     public void runStopper(boolean toggleStopper) {
-        if (toggleStopper) {
-            robot.isStopperOut = !robot.isStopperOut;
-        }
+        robot.isStopperOut = !toggleStopper;
 
         if (robot.isStopperOut) {
             stopperServo.setPosition(stopperOutPos);

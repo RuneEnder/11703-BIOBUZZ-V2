@@ -40,10 +40,10 @@ public class Rotatinator {
         this.follower = follower;
 
         Rotator = hardwareMap.get(Servo.class, "turretServo");
-
+        ((ServoImplEx) Rotator).setPwmRange(new PwmControl.PwmRange(500, 2500));
     }
 
-    public void SetPosition(int x) {
+    public void SetPosition(double x) {
         Rotator.setPosition(x);
     }
 
