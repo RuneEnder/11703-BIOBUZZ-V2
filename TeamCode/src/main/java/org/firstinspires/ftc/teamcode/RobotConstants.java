@@ -17,9 +17,9 @@ public class RobotConstants {
 
 
     public void build() {
-        Rotatinator.CENTER_POSITION = 0.4605;
+        Rotatinator.CENTER_POSITION = 0.5; // Was 0.4605
         Rotatinator.GEAR_RATIO = 1;
-        Rotatinator.SERVO_RANGE_DEG = 1620; // Was 1263.6
+        Rotatinator.SERVO_RANGE_DEG = 1760; // Was 1620 // Was 1263.6
         Rotatinator.maxDeg = 360;
         Rotatinator.minDeg = -360;
         Rotatinator.REVERSED = false;
