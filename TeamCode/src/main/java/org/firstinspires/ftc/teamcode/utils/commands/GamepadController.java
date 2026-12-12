@@ -30,8 +30,8 @@ public class GamepadController {
     public boolean toggleIntakeButton() { return gamepad1.rightBumperWasPressed(); }
     public boolean toggleOuttakeButton() { return gamepad1.leftBumperWasPressed(); }
     public boolean toggleFlowerMech() { return gamepad1.bWasPressed(); }
-    public boolean toggleReverseIntakeButton() { return gamepad1.right_trigger <= 0.1; } // NOT RISING EDGE
-    public boolean toggleReverseOuttakeButton() { return gamepad1.left_trigger <= 0.1; } // NOT RISING EDGE
+    public boolean toggleReverseIntakeButton() { return !(gamepad1.right_trigger <= 0.1); } // NOT RISING EDGE
+    public boolean toggleReverseOuttakeButton() { return !(gamepad1.left_trigger <= 0.1); } // NOT RISING EDGE
     public boolean toggleStopper() { return gamepad1.a; }
     public boolean toggleRotatinator() { return gamepad1.yWasPressed(); }
 
