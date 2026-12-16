@@ -156,10 +156,14 @@ public class MainAuto extends OpMode {
 
 
     private Command autoRoutine() {
+
         return conditional(
             () -> (robot.autonomousPollenShot == 0),
 
+            hold(follower),
+
             // TRUE: Shoot 0 pollen
+                /*
             conditional (
                     () -> ((samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && !samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE)) || (!samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE))),
 
@@ -168,7 +172,7 @@ public class MainAuto extends OpMode {
 
                     // FALSE: close spot
                     follow(follower, startToEndPath())
-            ),
+            ),*/
 
             // FALSE: Shoot multiple pollen
             sequential(
@@ -201,7 +205,6 @@ public class MainAuto extends OpMode {
             )
         );
     }
-
 
 
 
@@ -307,7 +310,7 @@ public class MainAuto extends OpMode {
                     ),
 
                     // FALSE: same side of field
-                    follow(follower, line(pose1, pose2).linear(pose1, pose2))
+                    hold(follower)
             );
         }
         return hold(follower);

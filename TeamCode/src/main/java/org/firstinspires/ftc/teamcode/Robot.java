@@ -107,10 +107,6 @@ public class Robot {
 
 
 
-
-
-
-
     public void RunMenu(GamepadController gamepadController, boolean isAutonomous) {
 
         switch (stageOfMenu) {

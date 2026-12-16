@@ -20,8 +20,8 @@ public class RobotConstants {
         Rotatinator.CENTER_POSITION = 0.5; // Was 0.4605
         Rotatinator.GEAR_RATIO = 1;
         Rotatinator.SERVO_RANGE_DEG = 1800; // Was 1620 // Was 1263.6
-        Rotatinator.maxDeg = 360;
-        Rotatinator.minDeg = -360;
+        Rotatinator.maxDeg = 110;
+        Rotatinator.minDeg = -25.0;
         Rotatinator.REVERSED = false;
 
         Rotatinator.redHiveX = 57.85;
