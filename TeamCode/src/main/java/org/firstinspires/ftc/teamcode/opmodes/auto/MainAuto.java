@@ -160,19 +160,18 @@ public class MainAuto extends OpMode {
         return conditional(
             () -> (robot.autonomousPollenShot == 0),
 
-            hold(follower),
-
             // TRUE: Shoot 0 pollen
-                /*
             conditional (
                     () -> ((samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && !samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE)) || (!samePose(startPose, RobotConstants.IN_FRONT_OF_HIVE_POSE) && samePose(endPose, RobotConstants.IN_FRONT_OF_HIVE_POSE))),
 
                     // TRUE: Must go far spot
                     followSafe(startPose, endPose),
+// Testing:
+//                    follow(follower, curve(poseFactory.of(6.76,133.04,90), poseFactory.of(60.93, 101.18,90), poseFactory.of(6.76,8.51,90)).linear(poseFactory.of(6.76,133.04,90), poseFactory.of(6.76,8.51,90))),
 
                     // FALSE: close spot
                     follow(follower, startToEndPath())
-            ),*/
+            ),
 
             // FALSE: Shoot multiple pollen
             sequential(
@@ -306,13 +305,14 @@ public class MainAuto extends OpMode {
                     // TRUE: opposite sides of field
                     sequential(
                             follow(follower, curve(pose1, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), midPose).linear(pose1, midPose)),
-                            follow(follower, curve(midPose, (pose1.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(midPose, pose2))
+                            follow(follower, curve(midPose, (pose2.y() >= 70.75 ? midPoseUpperControlPoint : midPoseLowerControlPoint), pose2).linear(midPose, pose2))
                     ),
 
                     // FALSE: same side of field
-                    hold(follower)
+                    follow(follower, line(pose1, pose2).linear(pose1, pose2))
             );
         }
+
         return hold(follower);
     }
 }
